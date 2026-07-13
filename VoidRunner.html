@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>VOID RUNNER</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div id="canvas-holder"></div>
+<div id="flash"></div>
+<div id="reticle"></div>
+
+<div id="hud">
+  <div class="hud-row">
+    <div class="stat-block">
+      <div class="stat-label">Score</div>
+      <div class="stat-value" id="scoreVal">0</div>
+      <div class="stat-label" style="margin-top:8px;">Velocity</div>
+      <div id="speedbar-wrap"><div id="speedbar"></div></div>
+    </div>
+    <div class="stat-block" style="align-items:flex-end;">
+      <div class="stat-label">Hull</div>
+      <div id="lives"></div>
+    </div>
+  </div>
+  <div class="hud-row" style="justify-content:center;">
+    <div class="stat-label" id="comboLabel" style="opacity:0;">Combo x1</div>
+  </div>
+</div>
+
+<div class="overlay" id="startOverlay">
+  <div class="eyebrow">SECTOR 7 — DERELICT FIELD</div>
+  <h1 class="title">VOID RUNNER</h1>
+  <div class="sub">
+    Pilot your skiff through the drift. Steer with <b>your mouse</b> or <b>arrow keys</b>
+    (touch &amp; drag on mobile). Collect cyan <b>energy cores</b>, avoid the rock —
+    three hits and your hull gives out. The field gets faster the longer you last.
+  </div>
+  <button class="btn" id="startBtn">Launch</button>
+</div>
+
+<div class="overlay hidden" id="overOverlay">
+  <div class="eyebrow">HULL BREACH</div>
+  <h1 class="title" style="font-size:clamp(30px,7vw,54px); color:var(--magenta); text-shadow:0 0 20px rgba(255,63,164,0.6), 0 0 60px rgba(255,63,164,0.25);">RUN TERMINATED</h1>
+  <div id="finalStats">
+    <div class="fstat"><div class="num" id="finalScore">0</div><div class="lbl">Score</div></div>
+    <div class="fstat"><div class="num" id="finalBest">0</div><div class="lbl">Best</div></div>
+  </div>
+  <button class="btn" id="retryBtn">Relaunch</button>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
